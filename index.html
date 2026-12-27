@@ -767,7 +767,7 @@ const extras=(l,y)=>`<div><h3>Extrapoolers</h3>${!l?'<p class="none">Pas encore 
 // L'adresse retient le pooler et la saison, par exemple #dufour-2027
 const vueTx=document.getElementById('transactions'), selP=document.getElementById('tx-pooler'), selT=document.getElementById('tx-type');
 const types=['Échange','Extrapooler','Activation','Repêchage','Ajout','Libération'];
-selP.innerHTML='<option value="">Tous les poolers</option>'+names.map(n=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');
+selP.innerHTML='<option value="">Tous les poolers</option>'+[...names].sort((a,b)=>a.localeCompare(b,'fr')).map(n=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');
 selT.innerHTML='<option value="">Tous les types</option>'+types.map(t=>`<option>${t}</option>`).join('');
 const mois=new Intl.DateTimeFormat('fr-CA',{month:'long',year:'numeric'}), jour=new Intl.DateTimeFormat('fr-CA',{day:'numeric',month:'long'});
 const ligne=(titre,l)=>l&&l.length?`<p><b>${titre}</b> ${l.map(esc).join(', ')}</p>`:'';
