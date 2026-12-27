@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr-CA"><head><meta charset="utf-8">
 <title>Hockey Pool Dek</title>
-<meta name="claude:search" content="Formations d'un pool de hockey entre amis. On choisit un pooler et une saison pour voir ses attaquants, défenseurs, gardiens et recrues, les salaires, la masse salariale par rapport au plafond, les contrats qui se terminent, les choix au repêchage, les choix de recrues et les extrapoolers. Page en français, sur fond de patinoire blanche avec lignes bleues et rouges. Hockey pool, fantasy hockey rosters.">
+<meta name="claude:search" content="Formations d'un pool de hockey entre amis. On choisit un pooler et une saison pour voir ses attaquants, défenseurs, gardiens et recrues, les salaires, la masse salariale par rapport au plafond, les contrats qui se terminent, les choix au repêchage, les choix de recrues, les extrapoolers et l'historique des transactions. Page en français, sur fond de patinoire blanche avec lignes bleues et rouges. Hockey pool, fantasy hockey rosters.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -15,8 +15,12 @@ h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.
 <style>
 h1{font-size:clamp(34px,6vw,48px)}
 header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
-header a{display:flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:8px;background:#d3122a;color:#fff;font-weight:600;text-decoration:none}
-header a:hover{background:#b50f24}
+header a{display:flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:8px;background:#ffffff1f;color:#fff;font-weight:600;text-decoration:none}
+header div{display:flex;flex-wrap:wrap;gap:8px}
+header a:hover{background:#ffffff38}
+header .rouge{background:#d3122a}
+header .rouge:hover{background:#b50f24}
+header a[aria-current]{background:#fff;color:#0b3d91}
 .season{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
 .season a{display:flex;align-items:center;min-height:44px;color:#d5e2fb;font-size:18px;font-weight:600;text-decoration:none;border-bottom:4px solid transparent}
 .season a:hover{color:#fff}
@@ -27,11 +31,12 @@ nav a:hover{background:#ffffff38}
 nav a[aria-current]{background:#fff;color:#0b3d91}
 a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
-<header><h1>Hockey Pool Dek</h1><a href="https://www.marqueur.com/hockey/mbr/tools/pool/index.php?nyx=175989" target="_blank" rel="noopener">Classement sur Marqueur</a></header>
+<header><h1>Hockey Pool Dek</h1><div><a id="lien-tx" href="#transactions">Transactions</a><a class="rouge" href="https://www.marqueur.com/hockey/mbr/tools/pool/index.php?nyx=175989" target="_blank" rel="noopener">Classement sur Marqueur</a></div></header>
 <div class="season" id="seasons" role="group" aria-label="Saison"></div>
 <nav id="poolers" aria-label="Poolers"></nav>
 <style>
 main{position:relative;overflow:hidden;background:var(--ice);color:var(--ink);border-radius:clamp(28px,6vw,64px);padding:clamp(24px,4vw,44px) clamp(20px,4vw,48px)}
+[hidden]{display:none!important}
 main h2{font-size:clamp(38px,7vw,60px);margin-bottom:12px}
 .cap{margin-bottom:28px}
 .cap p{margin:0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;justify-content:space-between}
@@ -67,8 +72,33 @@ footer{margin-top:18px;color:#d5e2fb;font-size:15px}
 @media(max-width:800px){.rink{grid-template-columns:1fr 1fr}.f{grid-column:1/-1;padding:0 0 22px!important}.rink section:nth-child(2){padding-left:0;border-left:0}.rink section:nth-child(n+2){border-top:6px solid var(--blue);padding-top:20px}.rink section:nth-child(3){border-left:0;border-top-color:var(--red);padding-right:0}.r{margin-top:20px}.r ul{columns:2}}
 @media(max-width:480px){body{font-size:16px}nav{grid-template-columns:repeat(3,1fr)}.rink section:nth-child(3){padding-left:14px}.rink section:nth-child(2){padding-right:14px}.f ul,.r ul{column-gap:18px}}
 </style>
+<style>
+.filtres{display:flex;flex-wrap:wrap;gap:12px 20px;margin-bottom:8px}
+.filtres label{display:grid;gap:4px;font-weight:600;color:var(--soft)}
+.filtres select{min-height:44px;padding:6px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--ice);color:var(--ink);font:600 16px Barlow,system-ui,sans-serif}
+#transactions{margin-top:24px}
+#liste h3{margin:28px 0 4px}
+#liste article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--rule)}
+#liste article>div:first-child{color:var(--soft)}
+#liste article p{margin:0}
+#liste .qui{font-weight:600;font-size:18px}
+#liste .cote{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 28px;margin-top:4px}
+#liste .cote b{font-weight:600;color:var(--soft)}
+#liste .type{display:inline-block;padding:2px 10px;border-radius:6px;background:var(--rule);color:var(--ink);font-weight:600;font-size:15px}
+#liste .type.e{background:var(--blue);color:light-dark(#fff,#071a3d)}
+#liste .type.x{background:var(--red);color:light-dark(#fff,#071a3d)}
+.tous{margin:22px 0 0}.tous a{color:var(--blue);font-weight:600}
+@media(max-width:600px){#liste article{grid-template-columns:1fr}}
+</style>
 <main id="team" aria-live="polite"></main>
-<footer>Formations en date du 27 décembre 2026. Les saisons futures montrent les joueurs actuels et leurs contrats; RFA ou UFA signifie que le contrat sera terminé. Elles ne tiennent pas compte des 8 joueurs que chaque pooler doit libérer avant une nouvelle saison. Les salaires sont en millions et la masse salariale compte seulement les joueurs actifs, pas les recrues.</footer>
+<main id="transactions" hidden>
+<h2>Transactions</h2>
+<div class="filtres"><label>Pooler<select id="tx-pooler"></select></label><label>Type<select id="tx-type"></select></label></div>
+<p id="tx-compte" aria-live="polite"></p>
+<div id="liste"></div>
+<p class="tous" style="color:var(--soft)">Certaines dates sont celles où la transaction a été inscrite, surtout le 26 août et les 11 et 12 novembre 2026.</p>
+</main>
+<footer id="note">Formations en date du 27 décembre 2026. Les saisons futures montrent les joueurs actuels et leurs contrats; RFA ou UFA signifie que le contrat sera terminé. Elles ne tiennent pas compte des 8 joueurs que chaque pooler doit libérer avant une nouvelle saison. Les salaires sont en millions et la masse salariale compte seulement les joueurs actifs, pas les recrues.</footer>
 </div>
 <script>
 {
@@ -561,9 +591,167 @@ const TEAMS = {
   }
 };
 
+// TRANSACTIONS : la plus récente en premier. d = date, w = date en mots si elle est approximative, t = type, n = précision,
+// p = pooler, q = autre pooler (échange), "in" = ce que p ajoute ou reçoit, "out" = ce que p libère ou donne.
+const TRANSACTIONS = [
+  {"d": "2026-12-17", "p": "Ludo", "t": "Extrapooler", "n": "#1", "in": ["Alex Laferriere"], "out": ["Kyle Palmieri"]},
+  {"d": "2026-12-04", "p": "JS", "t": "Activation", "in": ["Oliver Bonk"], "out": ["Theo Lindstein"]},
+  {"d": "2026-12-04", "p": "JS", "t": "Extrapooler", "n": "#2", "in": ["Connor Brown"], "out": ["Yegor Chinakhov"]},
+  {"d": "2026-12-02", "p": "Desbiens", "t": "Extrapooler", "n": "#2", "in": ["Stian Solberg"], "out": ["Matthew Robertson"]},
+  {"d": "2026-12-02", "t": "Échange", "p": "Desbiens", "q": "Rudy", "out": ["Extrapooler #2 2027-28"], "in": ["Extrapooler #2 2026-27"]},
+  {"d": "2026-11-29", "t": "Échange", "p": "JS", "q": "Raphael", "out": ["Extrapooler #2 2027-28"], "in": ["Extrapooler #2 2026-27"]},
+  {"d": "2026-11-25", "t": "Échange", "p": "Bernard", "q": "Dufour", "out": ["Brandon Bussi", "4e choix 2028"], "in": ["Scott Wedgewood", "2e choix 2028"]},
+  {"d": "2026-11-25", "p": "Tomy", "t": "Extrapooler", "n": "#2", "in": ["Devon Toews"], "out": ["Uvis Balinskis"]},
+  {"d": "2026-11-25", "t": "Échange", "p": "Tomy", "q": "Thomas", "out": ["Brett Howden", "Pyotr Andreyanov", "4e choix 2028"], "in": ["Pontus Holmberg", "6e choix 2028", "Extrapooler #2 2026-27"]},
+  {"d": "2026-11-17", "p": "Jeff", "t": "Extrapooler", "n": "#1", "in": ["Justin Barron"], "out": ["Ryan Shea"]},
+  {"d": "2026-11-14", "p": "Doc", "t": "Extrapooler", "n": "#2", "in": ["Joel Farabee"], "out": ["Tom Wilson"]},
+  {"d": "2026-11-14", "p": "Doc", "t": "Activation", "in": ["Joel Hofer"], "out": ["Ukko-Pekka Luukkonen"]},
+  {"d": "2026-11-12", "t": "Échange", "p": "Allaire", "q": "Jeff", "out": ["Sam Reinhart"], "in": ["Brayden Point"]},
+  {"d": "2026-11-12", "p": "Tomy", "t": "Extrapooler", "n": "#2", "in": ["Tommy Novak"], "out": ["Brock Nelson"]},
+  {"d": "2026-11-12", "t": "Échange", "p": "Jeff", "q": "Bernard", "out": ["Brandon Bussi", "Juraj Slafkovský", "Alexander Zharovsky", "3e choix 2028"], "in": ["Pyotr Kochetkov", "JJ Peterka", "Juho Piiparinen", "7e choix 2028"]},
+  {"d": "2026-11-12", "t": "Échange", "p": "Tomy", "q": "Allaire", "out": ["Mackie Samoskevich", "Roger McQueen", "Sam O'Reilly", "4e choix 2027", "1er choix 2028", "3e choix recrue 2028"], "in": ["Brandon Hagel", "Brennan Othmann", "Oscar Hemming", "6e choix 2027", "3e choix 2028"]},
+  {"d": "2026-11-12", "t": "Échange", "p": "Tomy", "q": "Raphael", "out": ["2e choix recrue 2028"], "in": ["Extrapooler #2 2026-27"]},
+  {"d": "2026-11-08", "w": "Début novembre 2026", "p": "Dufour", "t": "Extrapooler", "n": "#1", "in": ["Mikael Granlund"], "out": ["Pavel Buchnevich"]},
+  {"d": "2026-10-31", "w": "Fin octobre 2026", "p": "Doc", "t": "Extrapooler", "n": "#2", "in": ["Stuart Skinner"], "out": ["Alex Lyon"]},
+  {"d": "2026-10-31", "w": "Fin octobre 2026", "p": "Doc", "t": "Extrapooler", "n": "#1", "in": ["Arseny Gritsyuk"], "out": ["Rickard Rakell"]},
+  {"d": "2026-10-25", "w": "Fin octobre 2026", "p": "P-O", "t": "Extrapooler", "n": "#1", "in": ["Kailer Yamamoto"], "out": ["Dylan Cozens"]},
+  {"d": "2026-10-22", "p": "P-O", "t": "Repêchage", "n": "Recrues", "in": ["Teddy Stiga"]},
+  {"d": "2026-10-22", "p": "P-O", "t": "Libération", "out": ["Anton Silayev"]},
+  {"d": "2026-10-20", "p": "Dufour", "t": "Activation", "in": ["Jonathan Lekkerimäki"], "out": ["Filip Hallander"]},
+  {"d": "2026-10-20", "t": "Échange", "p": "Dufour", "q": "Bernard", "out": ["Ben Kindel", "Albert Johansson", "3e choix 2028"], "in": ["Denton Mateychuk", "Filip Hallander", "6e choix 2028"]},
+  {"d": "2026-10-19", "p": "JS", "t": "Extrapooler", "n": "#1", "in": ["Ilya Sorokin"], "out": ["Darcy Kuemper"]},
+  {"d": "2026-10-19", "p": "JS", "t": "Activation", "in": ["Berkly Catton"], "out": ["Anton Lundell"]},
+  {"d": "2026-10-16", "p": "P-O", "t": "Libération", "out": ["Stanislav Svozil"]},
+  {"d": "2026-10-15", "p": "Bureau", "t": "Extrapooler", "n": "#2 de Dufour", "in": ["Seth Jones"], "out": ["Philip Broberg"]},
+  {"d": "2026-10-11", "p": "Tomy", "t": "Extrapooler", "n": "#2", "in": ["Nick Schmaltz"], "out": ["Alex Ovechkin"]},
+  {"d": "2026-10-11", "p": "Allaire", "t": "Extrapooler", "n": "#2", "in": ["Alex Formenton"], "out": ["Gage Goncalves"]},
+  {"d": "2026-10-10", "t": "Échange", "p": "P-O", "q": "Tomy", "out": ["Erik Gustafsson", "Jamie Benn"], "in": ["William Eklund", "Tyler Tucker", "Jake O'Brien", "2e choix recrue 2027 (de Rudy)"]},
+  {"d": "2026-10-10", "p": "Tomy", "t": "Extrapooler", "n": "#1", "in": ["Dylan Garand"], "out": ["Dan Vladar"]},
+  {"d": "2026-10-06", "p": "Allaire", "t": "Extrapooler", "n": "#1", "in": ["Declan Carlile"], "out": ["Drew Helleson"]},
+  {"d": "2026-10-04", "p": "Bernard", "t": "Extrapooler", "n": "#1", "in": ["Filip Hallander"], "out": ["Kaapo Kakko"]},
+  {"d": "2026-10-01", "p": "Desbiens", "t": "Extrapooler", "n": "#1", "in": ["Jeremy Swayman"], "out": ["Dustin Wolf"]},
+  {"d": "2026-10-01", "p": "Bureau", "t": "Ajout", "in": ["Noah Laba"]},
+  {"d": "2026-10-01", "p": "Bureau", "t": "Libération", "out": ["Connor McMichael"]},
+  {"d": "2026-09-30", "p": "P-O", "t": "Repêchage", "n": "Recrues", "in": ["Benjamin Rautiainen", "Tommy Bleyl"]},
+  {"d": "2026-09-30", "p": "Bureau", "t": "Repêchage", "n": "Recrues", "in": ["Maddox Dagenais", "Casey Mutryn", "Tomas Galvas"]},
+  {"d": "2026-09-30", "p": "Bureau", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Elias Salomonsson"]},
+  {"d": "2026-09-30", "p": "Bureau", "t": "Activation", "in": ["Zayne Parekh", "Justus Annunen"]},
+  {"d": "2026-09-30", "p": "Bureau", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Alex Bump", "Hendrix Lapierre", "Philip Broberg", "Jack St. Ivany", "Kyle Capobianco"]},
+  {"d": "2026-09-30", "p": "Bureau", "t": "Activation", "in": ["Matvei Gridin"]},
+  {"d": "2026-09-30", "p": "P-O", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Matt Grzelcyk"]},
+  {"d": "2026-09-30", "p": "P-O", "t": "Activation", "in": ["Carter Yakemchuk"]},
+  {"d": "2026-09-30", "p": "P-O", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Erik Gustafsson", "Alexander Nikishin"]},
+  {"d": "2026-09-30", "p": "P-O", "t": "Activation", "in": ["Ville Koivunen"]},
+  {"d": "2026-09-30", "p": "P-O", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Gabriel Landeskog", "Emil Heineman"]},
+  {"d": "2026-09-30", "p": "P-O", "t": "Activation", "in": ["Fraser Minten"]},
+  {"d": "2026-09-29", "t": "Échange", "p": "Bernard", "q": "Jeff", "out": ["6e choix 2027"], "in": ["1er choix 2027", "Extrapooler #2 2027-28"]},
+  {"d": "2026-09-29", "p": "Thomas", "t": "Extrapooler", "n": "#1", "in": ["Adrian Kempe"], "out": ["Mathew Barzal"]},
+  {"d": "2026-09-29", "t": "Échange", "p": "Raphael", "q": "P-O", "out": ["Vincent Trocheck", "Justin Carbonneau", "Anton Silayev"], "in": ["Kyle Connor"]},
+  {"d": "2026-09-29", "t": "Échange", "p": "Rudy", "q": "Jeff", "out": ["8e choix 2027"], "in": ["6e choix 2027"]},
+  {"d": "2026-09-29", "t": "Échange", "p": "Tomy", "q": "Desbiens", "out": ["8e choix 2027"], "in": ["5e choix 2027"]},
+  {"d": "2026-09-29", "t": "Échange", "p": "Allaire", "q": "Doc", "out": ["3e choix 2027"], "in": ["5e choix 2027"]},
+  {"d": "2026-09-29", "p": "Das", "t": "Repêchage", "n": "Recrues", "in": ["Ethan Belchetz", "Caleb Malhotra", "Daxon Rudolph"]},
+  {"d": "2026-09-29", "p": "Das", "t": "Activation", "in": ["David Jiricek"]},
+  {"d": "2026-09-29", "p": "Das", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Denver Barkey", "Kirill Kaprizov", "Marat Khusnutdinov", "Alexis Lafrenière", "Tony DeAngelo", "Simon Nemec", "Arturs Silovs"]},
+  {"d": "2026-09-29", "t": "Échange", "p": "Das", "q": "P-O", "out": ["Spencer Knight", "Collin Graf"], "in": ["Alex DeBrincat"]},
+  {"d": "2026-09-28", "p": "Tomy", "t": "Repêchage", "n": "Recrues", "in": ["Sam O'Reilly", "Liam Ruck", "Egor Shilov"]},
+  {"d": "2026-09-28", "p": "Tomy", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Brett Howden", "Evgeni Malkin", "Alex Ovechkin", "Uvis Balinskis", "Ian Moore", "Dmitri Simashev", "Tyler Tucker"]},
+  {"d": "2026-09-28", "p": "Thomas", "t": "Repêchage", "n": "Recrues", "in": ["Wyatt Cullen", "Adam Novotny", "Markus Ruck"]},
+  {"d": "2026-09-28", "p": "Thomas", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Pontus Holmberg"]},
+  {"d": "2026-09-28", "p": "Thomas", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Noah Ostlund", "Owen Tippett", "Andrew Peeke", "Carter Hart"]},
+  {"d": "2026-09-28", "p": "Thomas", "t": "Activation", "in": ["Daniil But"]},
+  {"d": "2026-09-28", "p": "Rudy", "t": "Repêchage", "n": "Recrues", "in": ["Vitali Pinchuk", "Ivar Stenberg", "Matias Vanhanen", "Carter George"]},
+  {"d": "2026-09-28", "p": "Rudy", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Mattias Ekholm", "Brent Burns", "Dmitry Orlov"]},
+  {"d": "2026-09-28", "p": "Rudy", "t": "Activation", "in": ["Isaac Howard", "Matt Savoie"]},
+  {"d": "2026-09-28", "p": "Rudy", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Braeden Bowman", "Tyler Bertuzzi", "Matias Maccelli"]},
+  {"d": "2026-09-28", "p": "Raphael", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Luke Evangelista"]},
+  {"d": "2026-09-28", "p": "Raphael", "t": "Activation", "in": ["Jesper Wallstedt"]},
+  {"d": "2026-09-28", "p": "Raphael", "t": "Activation", "in": ["Logan Mailloux"]},
+  {"d": "2026-09-28", "p": "Raphael", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Maxim Shabanov", "Brock Faber", "Nils Lundkvist", "Owen Power", "Jordan Spence"]},
+  {"d": "2026-09-28", "p": "Desbiens", "t": "Repêchage", "n": "Recrues", "in": ["Charlie Stramel"]},
+  {"d": "2026-09-28", "p": "Desbiens", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Sergei Murashov"]},
+  {"d": "2026-09-28", "p": "Desbiens", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Andrei Svechnikov", "Alexandre Carrier", "Charlie McAvoy", "Matthew Robertson", "Mattias Samuelsson", "Ryan Ufko", "Parker Wotherspoon"]},
+  {"d": "2026-09-28", "p": "Bernard", "t": "Repêchage", "n": "Recrues", "in": ["Elton Hermansson", "Tynan Lawrence", "Chase Reid", "Juho Piiparinen", "Oliver Suvanto"]},
+  {"d": "2026-09-28", "p": "Bernard", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Josh Doan", "Peyton Krebs", "Liam Ohgren", "Lian Bichsel", "Jakob Chychrun", "Zach Metsa"]},
+  {"d": "2026-09-28", "p": "JS", "t": "Repêchage", "n": "Recrues", "in": ["Nikita Klepov", "Keaton Verhoeff"]},
+  {"d": "2026-09-28", "p": "JS", "t": "Activation", "in": ["Luca Cagnoni"]},
+  {"d": "2026-09-28", "p": "JS", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Gavin McKenna", "Victor Olofsson", "Eeli Tolvanen", "Carter Verhaeghe", "Mika Zibanejad", "Theo Lindstein", "Sean Walker"]},
+  {"d": "2026-09-28", "p": "Allaire", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Cole Perfetti", "Bobby Brink", "Gage Goncalves", "Victor Hedman", "Darren Raddysh", "Sean Durzi", "Drew Helleson"]},
+  {"d": "2026-09-28", "p": "Allaire", "t": "Repêchage", "n": "Recrues", "in": ["Ryan Lin", "Oscar Hemming"]},
+  {"d": "2026-09-28", "p": "Doc", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Alex Lyon"]},
+  {"d": "2026-09-28", "p": "Doc", "t": "Activation", "in": ["Artyom Levshunov", "Matthew Schaefer"]},
+  {"d": "2026-09-28", "p": "Doc", "t": "Repêchage", "n": "Recrues", "in": ["Alexander Command"]},
+  {"d": "2026-09-28", "p": "Doc", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Jordan Kyrou"]},
+  {"d": "2026-09-28", "p": "Dufour", "t": "Repêchage", "n": "Recrues", "in": ["Harrison Brunicke", "Felix Unger Sorum", "Ryker Lee", "Jaxon Cover", "Semyon Vyazovoy"]},
+  {"d": "2026-09-28", "p": "Dufour", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Pavel Buchnevich", "Nikolaj Ehlers", "Nazem Kadri", "Vasily Podkolzin", "Steven Stamkos", "Charle-Edouard D'Astous", "Albert Johansson", "Jayden Struble"]},
+  {"d": "2026-09-28", "p": "Jeff", "t": "Repêchage", "n": "Recrues", "in": ["Joshua Ravensbergen"]},
+  {"d": "2026-09-28", "p": "Jeff", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Filip Hronek", "Justin Faulk", "Wyatt Kaiser", "Ryan Shea", "Jack Roslovic", "Simon Holmstrom", "J.T. Miller"]},
+  {"d": "2026-09-28", "p": "Ludo", "t": "Repêchage", "n": "Recrues", "in": ["Carson Carels", "Ilia Morozov", "JP Hurlbert"]},
+  {"d": "2026-09-28", "p": "Ludo", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Louis Crevier", "Tyler Kleven", "Adam Wilsby"]},
+  {"d": "2026-09-28", "p": "Ludo", "t": "Repêchage", "n": "Joueurs actifs", "in": ["Chris Kreider", "Justin Hryckowian"]},
+  {"d": "2026-09-28", "p": "Desbiens", "t": "Libération", "out": ["Carter George"]},
+  {"d": "2026-09-26", "p": "Raphael", "t": "Activation", "in": ["Logan Mailloux", "Jesper Wallstedt"]},
+  {"d": "2026-09-26", "t": "Échange", "p": "Tomy", "q": "Doc", "out": ["Jackson LaCombe"], "in": ["1er choix 2026 (de Doc)"]},
+  {"d": "2026-09-25", "t": "Échange", "p": "Bernard", "q": "Dufour", "out": ["Matvei Michkov", "2e choix 2026"], "in": ["Jack Eichel", "5e choix 2026"]},
+  {"d": "2026-09-25", "t": "Échange", "p": "Allaire", "q": "Bernard", "out": ["5e choix 2026 (d'Allaire)", "2e choix 2028 (d'Allaire)"], "in": ["3e choix 2026 (de Bernard)", "5e choix 2028 (de Bernard)"]},
+  {"d": "2026-09-25", "t": "Échange", "p": "Tomy", "q": "Dufour", "out": ["4e choix 2026 (de Tomy)", "5e choix 2026 (de Dufour)", "8e choix 2028", "10e choix 2028"], "in": ["6e choix 2026 (de Tomy)", "8e choix 2026 (de Bernard)", "5e choix 2028", "6e choix 2028"]},
+  {"d": "2026-09-25", "p": "Allaire", "t": "Libération", "out": ["Joshua Roy"]},
+  {"d": "2026-09-25", "p": "Jeff", "t": "Activation", "in": ["James Hagens"]},
+  {"d": "2026-09-12", "p": "Tomy", "t": "Activation", "in": ["Jacob Fowler", "Mackie Samoskevich", "Tristan Luneau"], "out": ["Sergei Bobrovsky", "Nathan Gaucher"]},
+  {"d": "2026-09-12", "t": "Échange", "p": "Thomas", "q": "Dufour", "out": ["2e choix recrue 2026 (de Dufour)", "3e choix recrue 2026 (de Thomas)", "3e choix recrue 2026 (de Dufour)"], "in": ["3e choix recrue 2027 (de Dufour)", "3e choix recrue 2027 (de Doc)", "2e choix recrue 2028 (de Dufour)"]},
+  {"d": "2026-09-05", "t": "Échange", "p": "Doc", "q": "Bureau", "out": ["1er choix recrue 2026 (de Dufour)", "Zayne Parekh", "3e choix 2026 (de Tomy)"], "in": ["Josh Morrissey", "Extrapooler #2 2026-27 (de Bureau)"]},
+  {"d": "2026-09-05", "t": "Échange", "p": "Doc", "q": "JS", "out": ["1er choix recrue 2026 (de Desbiens)", "8e choix 2026 (de Dufour)"], "in": ["Tage Thompson"]},
+  {"d": "2026-09-03", "t": "Échange", "p": "Bureau", "q": "P-O", "out": ["Nick Robertson", "4e choix 2026"], "in": ["Adam Fantilli", "8e choix 2026 (de Bureau)"]},
+  {"d": "2026-09-02", "p": "Bernard", "t": "Activation", "in": ["Sam Dickinson", "Gavin Brindley", "Denton Mateychuk"]},
+  {"d": "2026-09-01", "t": "Échange", "p": "Dufour", "q": "Bernard", "out": ["8e choix 2026 (de Tomy)", "8e choix 2026 (de Doc)", "5e choix 2027 (de Bureau)", "4e choix 2028 (de Dufour)"], "in": ["4e choix 2026 (de JS)", "5e choix 2026 (de Doc)", "8e choix 2027 (de Bernard)", "8e choix 2028 (de Bernard)"]},
+  {"d": "2026-09-01", "t": "Échange", "p": "Bernard", "q": "Doc", "out": ["Adam Fox", "8e choix 2026 (de JS)"], "in": ["1er choix recrue 2026 (de P-O)", "1er choix 2026 (de Dufour)", "5e choix 2026 (de Doc)"]},
+  {"d": "2026-09-01", "p": "Das", "t": "Libération", "out": ["Samuel Poulin"]},
+  {"d": "2026-09-01", "p": "Allaire", "t": "Activation", "in": ["Gabe Perreault"]},
+  {"d": "2026-09-01", "p": "JS", "t": "Activation", "in": ["Calum Ritchie"]},
+  {"d": "2026-08-31", "p": "P-O", "t": "Libération", "out": ["Patrick Kane", "Evgeni Malkin", "Tyler Bertuzzi", "Tony DeAngelo", "Sean Durzi", "Nick Blankenburg", "Jordan Spence", "Filip Gustavsson"]},
+  {"d": "2026-08-30", "p": "Ludo", "t": "Activation", "in": ["Zeev Buium", "Porter Martone", "Roman Kantserov"]},
+  {"d": "2026-08-30", "p": "Raphael", "t": "Libération", "out": ["Cole Sillinger", "Andre Burakovsky", "Victor Hedman", "Pavel Mintyukov", "Jake Walman", "Nils Lundkvist", "Yegor Zamula", "Sam Montembeault"]},
+  {"d": "2026-08-30", "p": "Jeff", "t": "Libération", "out": ["Alex Tuch", "Anthony Mantha", "Nick Schmaltz", "Pavel Dorofeyev", "Emil Lilleberg", "Darren Raddysh", "Cam York", "Kaedan Korczak"]},
+  {"d": "2026-08-29", "p": "Doc", "t": "Libération", "out": ["Troy Terry", "Sean Monahan", "Dmitry Kulikov", "Josh Mahura", "Arber Xhekaj", "Niko Mikkola", "Carson Lambos", "Daniil Tarasov"]},
+  {"d": "2026-08-27", "p": "Rudy", "t": "Libération", "out": ["Timothy Liljegren", "Andrew Mangiapane", "Lukas Reichel", "Hendrix Lapierre", "Marat Khusnutdinov", "Sam Colangelo", "Simon Nemec", "Justin Faulk"]},
+  {"d": "2026-08-27", "p": "Tomy", "t": "Libération", "out": ["Drew Helleson", "Jeremy Lauzon", "Logan Stanley", "Brent Burns", "Conor Garland", "Marcus Johansson", "Braeden Bowman", "Adrian Kempe"]},
+  {"d": "2026-08-27", "p": "Desbiens", "t": "Libération", "out": ["Nick Paul", "MacKenzie Weegar", "Nick Perbix", "John Klingberg", "Henry Thrun", "Jack Thompson", "Urho Vaakanainen", "Calvin Pickard"]},
+  {"d": "2026-08-27", "p": "Bernard", "t": "Libération", "out": ["Liam Ohgren", "Will Cuylle", "Teuvo Teravainen", "Alexandre Texier", "Elias Pettersson", "Michael Kesselring", "Tanner Molendyk", "Lian Bichsel"]},
+  {"d": "2026-08-27", "p": "JS", "t": "Libération", "out": ["Justin Brazeau", "Filip Hallander", "Jason Zucker", "Otto Stenberg", "J.T. Miller", "Thomas Harley", "Brandon Montour", "Matt Grzelcyk"]},
+  {"d": "2026-08-27", "p": "Bureau", "t": "Libération", "out": ["Nazem Kadri", "Emil Heineman", "Vasily Podkolzin", "Dennis Gilbert", "Scott Perunovich", "Ryan Suter", "Anthony Stolarz", "Jacob Bernard-Docker"]},
+  {"d": "2026-08-27", "p": "Das", "t": "Libération", "out": ["Cole Perfetti", "Maxim Shabanov", "Gage Goncalves", "Bobby Brink", "Brad Marchand", "Cam Fowler", "Tyler Myers", "Ty Emberson"]},
+  {"d": "2026-08-27", "p": "Thomas", "t": "Libération", "out": ["Jonathan Toews", "Corey Perry", "Philip Kurashev", "Dmitri Simashev", "Frederik Andersen", "Kiefer Sherwood", "Adam Wilsby", "Victor Olofsson"]},
+  {"d": "2026-08-27", "p": "Dufour", "t": "Libération", "out": ["Josh Doan", "Alexander Nikishin", "Martin Fehervary", "Bobby McMann", "Simon Edvinsson", "Trevor Zegras", "Kirill Kaprizov", "Luke Evangelista"]},
+  {"d": "2026-08-27", "p": "Allaire", "t": "Libération", "out": ["Shane Pinto", "Simon Holmstrom", "Alex Laferriere", "Jordan Kyrou", "Nolan Allan", "Adam Boqvist", "Philip Broberg", "Jeff Petry"]},
+  {"d": "2026-08-27", "p": "Ludo", "t": "Libération", "out": ["JJ Moser", "Braden Schneider", "Brett Kulak", "Gustav Forsling", "Ryan Donato", "Anders Lee", "Fabian Zetterlund", "James Van Riemsdyk"]},
+  {"d": "2026-08-27", "t": "Échange", "p": "Tomy", "q": "Rudy", "out": ["Connor Bedard", "5e choix 2026 (de Rudy)", "5e choix 2026 (de Jeff)"], "in": ["Drake Batherson", "Mackie Samoskevich", "Roger McQueen", "1er choix 2026 (de Tomy)", "1er choix 2026 (de Jeff)", "3e choix recrue 2026 (de Tomy)", "2e choix recrue 2027 (de Rudy)"]},
+  {"d": "2026-08-26", "p": "Dufour", "t": "Activation", "in": ["Ben Kindel"], "out": ["Arseny Gritsyuk"]},
+  {"d": "2026-08-26", "p": "P-O", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Sean Durzi"], "out": ["Rasmus Andersson"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Desbiens", "q": "Jeff", "out": ["Juraj Slafkovský", "Nick Schmaltz", "Alex Newhook", "2e choix recrue 2026 (d'Allaire)"], "in": ["Mikko Rantanen", "Nick Paul", "Dmitri Voronkov"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Dufour", "q": "Thomas", "out": ["Adam Wilsby", "4e choix 2027"], "in": ["Simon Edvinsson", "6e choix 2027"]},
+  {"d": "2026-08-26", "p": "Rudy", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Marat Khusnutdinov"], "out": ["Alex Ovechkin"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Allaire", "q": "Dufour", "out": ["Martin Fehervary", "7e choix 2027"], "in": ["Jeff Petry", "5e choix 2027"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Bernard", "q": "Jeff", "out": ["Alex Tuch", "Quentin Musty"], "in": ["Will Cuylle"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Bernard", "q": "Dufour", "out": ["Arseny Gritsyuk", "6e choix 2026 (de Tomy)"], "in": ["Alexandre Texier", "4e choix 2026 (de JS)"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "P-O", "q": "Raphael", "out": ["Andre Burakovsky", "Extrapooler #2 2026-27"], "in": ["Evgeni Malkin"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Allaire", "q": "P-O", "out": ["Mavrik Bourque", "3e choix recrue 2027"], "in": ["Igor Chernyshov"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Desbiens", "q": "Bernard", "out": ["Liam Ohgren", "3e choix 2026"], "in": ["Shane Wright", "5e choix 2026"]},
+  {"d": "2026-08-26", "p": "Tomy", "t": "Extrapooler", "n": "#2 de 2025-26", "in": ["Brock Nelson"], "out": ["Chris Kreider"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Ludo", "q": "Tomy", "out": ["William Eklund", "Brent Burns", "Jake O'Brien", "Extrapooler #2 2025-26", "4e choix 2026"], "in": ["Leo Carlsson", "JJ Moser", "6e choix 2026", "3e choix recrue 2027"]},
+  {"d": "2026-08-26", "t": "Échange", "p": "Bernard", "q": "Jeff", "out": ["Ryan O'Reilly", "2e choix recrue 2026"], "in": ["Matvei Michkov"]},
+  {"d": "2026-08-26", "p": "Doc", "t": "Activation", "in": ["Daniil Tarasov"], "out": ["Thatcher Demko"]},
+  {"d": "2026-01-11", "p": "Bernard", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Aleksander Barkov"], "out": ["Matty Beniers"]},
+  {"d": "2026-01-11", "p": "Allaire", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Nick Lardis"], "out": ["Morgan Frost"]},
+  {"d": "2026-01-10", "p": "Das", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Erik Karlsson"], "out": ["Devon Toews"]},
+  {"d": "2026-01-08", "p": "Dufour", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Alexandre Texier"], "out": ["Mason Marchment"]},
+  {"d": "2026-01-06", "p": "Bureau", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Connor McMichael"], "out": ["Adam Gaudette"]},
+  {"d": "2026-01-03", "t": "Échange", "p": "Allaire", "q": "Bernard", "out": ["Nico Hischier", "8e choix (de JS)"], "in": ["Jordan Kyrou", "4e choix (de Jeff)"]},
+  {"d": "2026-01-03", "p": "Tomy", "t": "Extrapooler", "n": "#3 de 2025-26", "in": ["Dan Vladar"], "out": ["Tristan Jarry"]}
+];
+
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const names=Object.keys(TEAMS), nav=document.getElementById('poolers'), seasons=document.getElementById('seasons'), team=document.getElementById('team');
+const names=Object.keys(TEAMS), nav=document.getElementById('poolers'), seasons=document.getElementById('seasons'), team=document.getElementById('team'), note=document.getElementById('note');
 const money=n=>n.toFixed(2).replace('.',',');
 const cap=(t,y)=>{
   const k=SEASONS.indexOf(y), all=[t.forwards,t.defense,t.goalies].flatMap(g=>Object.values(g)).map(s=>s[k]);
@@ -577,12 +765,38 @@ const label=y=>`${y}-${String(y+1).slice(2)}`;
 const picks=(title,l,y)=>`<div><h3>${title}</h3>${y<=PICKS_USED?`<p class="none">Le repêchage ${y} est terminé. Choisissez une saison future pour voir les choix.</p>`:!l?'<p class="none">Pas encore dans la liste</p>':`<h4>Repêchage ${y}</h4><p>${l.length?l.map(p=>`<span${/ de | d'/.test(p)?' class="got"':''}>${esc(p)}</span>`).join(''):'Aucun'}</p>`}</div>`;
 const extras=(l,y)=>`<div><h3>Extrapoolers</h3>${!l?'<p class="none">Pas encore dans la liste</p>':`<h4>Saison ${label(y)}</h4><p>${l.map(p=>`<span${p.includes('utilisé')?' class="used"':/ de | d'/.test(p)?' class="got"':''}>${esc(p)}</span>`).join('')}</p>`}${y===SEASONS[0]?'<p class="note">Le #1 est valide jusqu’au 31 décembre, le #2 jusqu’à la date limite des échanges et le #3 du 1er janvier à la date limite.</p>':''}</div>`;
 // L'adresse retient le pooler et la saison, par exemple #dufour-2027
+const vueTx=document.getElementById('transactions'), selP=document.getElementById('tx-pooler'), selT=document.getElementById('tx-type');
+const types=['Échange','Extrapooler','Activation','Repêchage','Ajout','Libération'];
+selP.innerHTML='<option value="">Tous les poolers</option>'+names.map(n=>`<option value="${slug(n)}">${esc(n)}</option>`).join('');
+selT.innerHTML='<option value="">Tous les types</option>'+types.map(t=>`<option>${t}</option>`).join('');
+const mois=new Intl.DateTimeFormat('fr-CA',{month:'long',year:'numeric'}), jour=new Intl.DateTimeFormat('fr-CA',{day:'numeric',month:'long'});
+const ligne=(titre,l)=>l&&l.length?`<p><b>${titre}</b> ${l.map(esc).join(', ')}</p>`:'';
+const showTx=()=>{
+  const p=names.find(n=>slug(n)===selP.value), l=TRANSACTIONS.filter(t=>(!p||t.p===p||t.q===p)&&(!selT.value||t.t===selT.value));
+  document.getElementById('tx-compte').textContent=`${l.length} transaction${l.length>1?'s':''}`;
+  let m='', out='';
+  for(const t of l){
+    const d=new Date(t.d+'T12:00'), x=mois.format(d);
+    if(x!==m){m=x;out+=`<h3>${x[0].toUpperCase()+x.slice(1)}</h3>`;}
+    const c=t.t==='Échange'?' e':t.t==='Extrapooler'?' x':'';
+    out+=`<article><div>${t.w?esc(t.w.replace(/ \d+$/,'')):jour.format(d)}</div><div><p class="qui">${esc(t.p)}${t.q?` et ${esc(t.q)}`:''} <span class="type${c}">${t.t}${t.n?` ${esc(t.n)}`:''}</span></p><div class="cote">${t.q?ligne(`${esc(t.p)} donne :`,t.out)+ligne(`${esc(t.q)} donne :`,t.in):ligne(t.t==='Repêchage'?'Repêche :':t.t==='Activation'?'Active :':'Ajoute :',t.in)+ligne('Libère :',t.out)}</div></div></article>`;
+  }
+  document.getElementById('liste').innerHTML=out||'<p>Aucune transaction ne correspond à ces filtres.</p>';
+};
+selP.onchange=()=>{location.hash='transactions'+(selP.value?'-'+selP.value:'');};
+selT.onchange=showTx;
 const show=()=>{
+  const tx=location.hash.match(/^#transactions(?:-(.+))?$/);
+  vueTx.hidden=!tx; team.hidden=seasons.hidden=nav.hidden=note.hidden=!!tx;
+  const lien=document.getElementById('lien-tx');
+  lien.textContent=tx?'Retour aux équipes':'Transactions';
+  if(tx){lien.href='#'+(tx[1]||slug(names[0]));selP.value=tx[1]&&names.some(n=>slug(n)===tx[1])?tx[1]:'';showTx();return;}
+  lien.href='#transactions';
   const m=location.hash.slice(1).match(/^(.*?)(?:-(\d{4}))?$/), n=names.find(n=>slug(n)===m[1])||names[0], t=TEAMS[n];
   const y=SEASONS.includes(+m[2])?+m[2]:SEASONS[0], k=SEASONS.indexOf(y);
   nav.innerHTML=names.map(x=>`<a href="#${slug(x)}-${y}"${x===n?' aria-current="true"':''}>${esc(x)}</a>`).join('');
   seasons.innerHTML=SEASONS.map(s=>`<a href="#${slug(n)}-${s}"${s===y?' aria-current="true"':''}>${label(s)}</a>`).join('');
-  team.innerHTML=`<h2>${esc(n)}</h2>${cap(t,y)}<div class="rink">${list('Attaquants','f',t.forwards,k)}${list('Défenseurs','d',t.defense,k)}${list('Gardiens','g',t.goalies,k)}</div>${list('Recrues','r',t.rookies)}<div class="picks">${picks('Choix au repêchage',t.draftPicks[y],y)}${picks('Choix de recrues',t.rookiePicks[y],y)}${extras(t.extrapoolers[y],y)}</div>`;
+  team.innerHTML=`<h2>${esc(n)}</h2>${cap(t,y)}<div class="rink">${list('Attaquants','f',t.forwards,k)}${list('Défenseurs','d',t.defense,k)}${list('Gardiens','g',t.goalies,k)}</div>${list('Recrues','r',t.rookies)}<div class="picks">${picks('Choix au repêchage',t.draftPicks[y],y)}${picks('Choix de recrues',t.rookiePicks[y],y)}${extras(t.extrapoolers[y],y)}</div><p class="tous"><a href="#transactions-${slug(n)}">Voir les transactions de ${esc(n)}</a></p>`;
 };
 addEventListener('hashchange',show);
 show();

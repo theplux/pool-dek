@@ -16,6 +16,8 @@ Dans `index.html`, chercher `const TEAMS`. Chaque pooler a ses listes :
 - **Choix** : `"2e"` est son propre choix, `"2e de Tomy"` vient de Tomy.
 - **Extrapoolers** : ajouter ` (utilisé)` après le numéro, par exemple `"#1 (utilisé)"`.
 
+- **Transactions** : ajouter une ligne en haut de `const TRANSACTIONS` pour qu'elle paraisse dans l'historique.
+
 Changer aussi la date au bas de la page.
 
 ## Mettre en ligne
