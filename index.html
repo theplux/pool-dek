@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr-CA"><head><meta charset="utf-8">
+<title>Hockey Pool Dek</title>
+<meta name="claude:search" content="Formations d'un pool de hockey entre amis. On choisit un pooler et une saison pour voir ses attaquants, défenseurs, gardiens et recrues, les salaires, la masse salariale par rapport au plafond, les contrats qui se terminent, les choix au repêchage, les choix de recrues et les extrapoolers. Page en français, sur fond de patinoire blanche avec lignes bleues et rouges. Hockey pool, fantasy hockey rosters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0b3d91,#071a3d);--ice:light-dark(#fff,#10264d);--ink:light-dark(#0c1a33,#eef4ff);--soft:light-dark(#4a5a78,#a9bbdc);--blue:light-dark(#1558d6,#5b93ff);--red:light-dark(#d3122a,#ff5468);--rule:light-dark(#dfe7f3,#24406f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:17px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1120px;margin:auto;padding:clamp(20px,4vw,44px) max(4vw,16px)}
+</style></head><body><div class="wrap">
+<style>
+h1{font-size:clamp(34px,6vw,48px)}
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+header a{display:flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:8px;background:#d3122a;color:#fff;font-weight:600;text-decoration:none}
+header a:hover{background:#b50f24}
+.season{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px}
+.season a{display:flex;align-items:center;min-height:44px;color:#d5e2fb;font-size:18px;font-weight:600;text-decoration:none;border-bottom:4px solid transparent}
+.season a:hover{color:#fff}
+.season a[aria-current]{color:#fff;border-color:#ff5468}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:20px 0 24px}
+nav a{display:grid;place-items:center;min-height:44px;padding:4px 6px;border-radius:8px;background:#ffffff1f;color:#fff;font-weight:600;text-decoration:none}
+nav a:hover{background:#ffffff38}
+nav a[aria-current]{background:#fff;color:#0b3d91}
+a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+</style>
+<header><h1>Hockey Pool Dek</h1><a href="https://www.marqueur.com/hockey/mbr/tools/pool/index.php?nyx=175989" target="_blank" rel="noopener">Classement sur Marqueur</a></header>
+<div class="season" id="seasons" role="group" aria-label="Saison"></div>
+<nav id="poolers" aria-label="Poolers"></nav>
+<style>
+main{position:relative;overflow:hidden;background:var(--ice);color:var(--ink);border-radius:clamp(28px,6vw,64px);padding:clamp(24px,4vw,44px) clamp(20px,4vw,48px)}
+main h2{font-size:clamp(38px,7vw,60px);margin-bottom:12px}
+.cap{margin-bottom:28px}
+.cap p{margin:0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;justify-content:space-between}
+.cap b{font-size:24px}
+.cap span,li i{color:var(--soft)}
+.bar{height:14px;margin:8px 0;border-radius:7px;background:var(--rule);overflow:hidden}
+.bar div{height:100%;background:var(--blue)}
+.over .bar div{background:var(--red)}.over b{color:var(--red)}
+li{display:flex;justify-content:space-between;gap:8px}
+li i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums;flex:none}
+.rink{display:grid;grid-template-columns:2fr 1fr 1fr}
+section{padding:4px 26px 8px;border-left:6px solid var(--blue)}
+section:first-child{padding-left:0;border:0}
+section:nth-child(3){border-color:var(--red)}
+h3{font-size:24px;margin-bottom:8px}
+ul{list-style:none;margin:0;padding:0}
+li{padding:7px 0;border-top:1px solid var(--rule);font-weight:500}
+.f ul,.r ul{columns:2;column-gap:28px}
+li{break-inside:avoid}
+.r{margin-top:28px;padding:22px 0 0;border:0;border-top:6px solid var(--blue)}
+.r ul{columns:4}
+.picks{display:grid;grid-template-columns:5fr 3fr 4fr;gap:0 36px;margin-top:28px;padding-top:22px;border-top:6px solid var(--red)}
+.picks h4{margin:12px 0 6px;font-size:16px;font-weight:600;color:var(--soft)}
+.picks p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.picks span{padding:4px 10px;border-radius:6px;background:var(--rule);font-weight:500}
+.picks .used{background:none;color:var(--soft);box-shadow:inset 0 0 0 1px var(--rule)}
+.picks p.none{color:var(--soft)}
+.picks p.note{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
+li i.tag{color:var(--red);font-weight:600}
+.picks .got{background:var(--blue);color:light-dark(#fff,#071a3d)}
+@media(max-width:800px){.picks{grid-template-columns:1fr;gap:22px}}
+footer{margin-top:18px;color:#d5e2fb;font-size:15px}
+@media(max-width:800px){.rink{grid-template-columns:1fr 1fr}.f{grid-column:1/-1;padding:0 0 22px!important}.rink section:nth-child(2){padding-left:0;border-left:0}.rink section:nth-child(n+2){border-top:6px solid var(--blue);padding-top:20px}.rink section:nth-child(3){border-left:0;border-top-color:var(--red);padding-right:0}.r{margin-top:20px}.r ul{columns:2}}
+@media(max-width:480px){body{font-size:16px}nav{grid-template-columns:repeat(3,1fr)}.rink section:nth-child(3){padding-left:14px}.rink section:nth-child(2){padding-right:14px}.f ul,.r ul{column-gap:18px}}
+</style>
+<main id="team" aria-live="polite"></main>
+<footer>Formations en date du 27 décembre 2026. Les saisons futures montrent les joueurs actuels et leurs contrats; RFA ou UFA signifie que le contrat sera terminé. Elles ne tiennent pas compte des 8 joueurs que chaque pooler doit libérer avant une nouvelle saison. Les salaires sont en millions et la masse salariale compte seulement les joueurs actifs, pas les recrues.</footer>
+</div>
+<script>
+{
+const SEASONS = [2026, 2027, 2028, 2029, 2030]; // 2026 veut dire 2026-27
+const CAPS = {2026: 104, 2027: 113.5}; // Plafond de la LNH en millions. 2027 est une prévision de la LNH, la suite n'est pas annoncée.
+const PICKS_USED = 2026; // le repêchage de cette saison est passé
+// FORMATIONS : pour un échange, déplacer la ligne complète du joueur d'une équipe à l'autre, puis enregistrer.
+// Les cinq valeurs sont le salaire (en millions) pour chaque saison ci-dessus, ou "RFA"/"UFA" quand le contrat est terminé. null = manquant.
+// Choix : "2e" est son propre choix, "2e de Tomy" vient de Tomy.
+const TEAMS = {
+  "Raphael": {
+    forwards: {
+      "Kyle Connor": [15.0, 15.0, 15.0, 12.0, 9.0],
+      "Ivan Demidov": [0.975, 12.5, 12.5, 10.5, 7.7],
+      "Luke Evangelista": [3.75, 9.7, 8.26, 6.12, 6.085],
+      "Roope Hintz": [7.25, 6.9, 6.9, 6.9, 6.9],
+      "Seth Jarvis": [8.25, 6.57, 6.57, 6.57, 6.77],
+      "Matthew Knies": [9.0, 9.0, 7.0, 6.25, 6.25],
+      "Mason McTavish": [7.0, 7.0, 7.0, 7.0, 7.0],
+      "Jake Neighbours": [4.0, "RFA", "UFA", "UFA", "UFA"],
+      "Maxim Shabanov": [1.6, "RFA", "UFA", "UFA", "UFA"],
+      "Will Smith": [0.95, "RFA", "RFA", "RFA", "RFA"],
+      "Jimmy Snuggerud": [0.95, "RFA", "RFA", "RFA", "RFA"],
+      "Tyler Toffoli": [6.0, 4.5, "UFA", "UFA", "UFA"]
+    },
+    defense: {
+      "Brock Faber": [9.5, 8.5, 8.5, 8.5, 8.5],
+      "Oliver Ekman-Larsson": [3.0, 3.0, "UFA", "UFA", "UFA"],
+      "Nils Lundkvist": [1.75, 1.75, "UFA", "UFA", "UFA"],
+      "Logan Mailloux": [0.85, "RFA", "UFA", "UFA", "UFA"],
+      "Owen Power": [8.35, 8.35, 8.35, 8.35, 8.35],
+      "Jordan Spence": [5.0, 5.0, 5.0, 5.0, "UFA"]
+    },
+    goalies: {
+      "Jesper Wallstedt": [2.0, "RFA", "UFA", "UFA", "UFA"],
+      "Joseph Woll": [4.0, 4.0, "UFA", "UFA", "UFA"]
+    },
+    rookies: ["Seamus Casey", "Victor Eklund", "Anton Frondell", "Cole Hutson", "Axel Sandin-Pellikka", "Ilya Protas"],
+    draftPicks: {"2027": ["1er", "1er de Tomy", "2e de Tomy", "3e", "4e", "7e", "8e", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e", "2e de Tomy", "3e"], "2028": ["1er", "2e", "2e de Tomy", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1", "#3"], "2027": ["#1", "#2", "#2 de JS", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Rudy": {
+    forwards: {
+      "Connor Bedard": [17.0, 16.0, 15.0, 14.0, 13.0],
+      "Tyler Bertuzzi": [4.8, 4.2, "UFA", "UFA", "UFA"],
+      "Braeden Bowman": [0.9125, 3.4, 3.4, 3.4, 3.4],
+      "Tyson Foerster": [4.0, 8.5, 8.5, 8.0, 7.25],
+      "Filip Forsberg": [7.5, 7.0, 7.0, 6.5, "UFA"],
+      "Isaac Howard": [0.95, 0.995, "RFA", "RFA", "RFA"],
+      "Dylan Larkin": [8.0, 8.0, 8.0, 7.6, 7.0],
+      "Matias Maccelli": [2.25, "RFA", "UFA", "UFA", "UFA"],
+      "Matt Savoie": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Logan Stankoven": [6.0, 6.0, 5.5, 5.5, 5.0],
+      "Matthew Tkachuk": [10.0, 8.75, 7.5, 7.0, "UFA"],
+      "Pavel Zacha": [3.75, "UFA", "UFA", "UFA", "UFA"]
+    },
+    defense: {
+      "Brent Burns": [0.85, "UFA", "UFA", "UFA", "UFA"],
+      "Mattias Ekholm": [4.0, 4.0, 4.0, "UFA", "UFA"],
+      "Miro Heiskanen": [9.0, 8.0, 6.6, "UFA", "UFA"],
+      "Shakir Mukhamadullin": [1.75, 1.75, "RFA", "UFA", "UFA"],
+      "Dmitry Orlov": [5.6, "UFA", "UFA", "UFA", "UFA"],
+      "Owen Pickering": [0.855, "RFA", "RFA", "RFA", "RFA"]
+    },
+    goalies: {
+      "Yaroslav Askarov": [2.1, "RFA", "UFA", "UFA", "UFA"],
+      "Jordan Binnington": [4.5, "UFA", "UFA", "UFA", "UFA"]
+    },
+    rookies: ["Emil Andrae", "Carter George", "Logan Hensler", "Cayden Lindstrom", "Vitali Pinchuk", "Aatu Raty", "Sam Rinzel", "Ivar Stenberg", "Matias Vanhanen", "Brayden Yager"],
+    draftPicks: {"2027": ["1er", "2e", "3e", "4e", "5e", "6e", "6e de Jeff", "7e", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "3e"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1", "#3"], "2027": ["#1", "#2", "#2 de Desbiens", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Allaire": {
+    forwards: {
+      "Bobby Brink": [2.75, "RFA", "UFA", "UFA", "UFA"],
+      "Igor Chernyshov": [0.975, 0.9, "RFA", "RFA", "RFA"],
+      "Logan Cooley": [13.0, 11.0, 11.0, 10.0, 7.8],
+      "Dalibor Dvorsky": [0.855, 0.9, "RFA", "RFA", "RFA"],
+      "Alex Formenton": [0.85, "UFA", "UFA", "UFA", "UFA"],
+      "Nick Lardis": [0.945, 0.9, "RFA", "RFA", "RFA"],
+      "Cole Perfetti": [5.0, 6.25, 6.25, 6.25, 6.25],
+      "Gabe Perreault": [0.95, "RFA", "RFA", "RFA", "RFA"],
+      "Brayden Point": [9.75, 7.6, 7.2, 7.2, "UFA"],
+      "Marco Rossi": [5.0, 6.0, "RFA", "UFA", "UFA"],
+      "Mackie Samoskevich": [4.5, 4.0, 3.05, "RFA", "UFA"],
+      "Matthew Wood": [0.95, "RFA", "RFA", "RFA", "RFA"]
+    },
+    defense: {
+      "Declan Carlile": [1.5, 1.5, "UFA", "UFA", "UFA"],
+      "Rasmus Dahlin": [11.0, 11.0, 11.0, 10.0, 10.0],
+      "Sean Durzi": [4.8, 6.5, "UFA", "UFA", "UFA"],
+      "Victor Hedman": [7.5, 8.5, 6.0, "UFA", "UFA"],
+      "Darren Raddysh": [11.0, 11.0, 10.5, 8.25, 7.45],
+      "Olen Zellweger": [3.1, 3.1, 3.1, "RFA", "RFA"]
+    },
+    goalies: {
+      "Jacob Markstrom": [6.0, 6.0, "UFA", "UFA", "UFA"],
+      "Jake Oettinger": [10.0, 7.5, 8.0, 8.0, 8.0]
+    },
+    rookies: ["Kashawn Aitcheson", "Trey Augustine", "Michael Hage", "Ryan Lin", "Roger McQueen", "Sam O'Reilly", "Jakob Pelletier", "Bryce Pickford", "Jackson Smith", "Yegor Surin"],
+    draftPicks: {"2027": ["1er", "2e", "2e de P-O", "4e", "4e de Tomy", "5e", "5e de Doc", "5e de Dufour", "9e", "10e"], "2028": ["1er", "1er de Tomy", "4e", "5e", "5e de Bernard", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "3e de Bureau"], "2028": ["1er", "2e", "3e", "3e de Tomy"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2 (utilisé)", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "JS": {
+    forwards: {
+      "Zach Benson": [9.0, 8.5, 7.25, 7.0, 6.75],
+      "Connor Brown": [3.5, 2.5, 2.5, "UFA", "UFA"],
+      "Berkly Catton": [0.975, 0.9, "RFA", "RFA", "RFA"],
+      "Dylan Holloway": [10.0, 9.0, 7.5, 6.25, 6.0],
+      "Kirill Marchenko": [3.975, "RFA", "UFA", "UFA", "UFA"],
+      "Gavin McKenna": [1.025, 1.075, 1.125, "RFA", "RFA"],
+      "William Nylander": [12.5, 11.5, 11.0, 11.0, 10.0],
+      "Victor Olofsson": [1.63833, "UFA", "UFA", "UFA", "UFA"],
+      "Calum Ritchie": [0.95, 0.9, "RFA", "RFA", "RFA"],
+      "Eeli Tolvanen": [1.5, "UFA", "UFA", "UFA", "UFA"],
+      "Carter Verhaeghe": [7.0, 7.0, 7.0, 7.0, 7.0],
+      "Mika Zibanejad": [8.5, 7.75, 6.75, 6.5, "UFA"]
+    },
+    defense: {
+      "Oliver Bonk": [0.855, 0.9, "RFA", "RFA", "RFA"],
+      "Evan Bouchard": [12.0, 9.0, 9.0, "UFA", "UFA"],
+      "Luca Cagnoni": [0.945, "RFA", "RFA", "RFA", "RFA"],
+      "Sam Malinski": [5.5, 4.5, 4.5, 4.5, "UFA"],
+      "Sean Walker": [3.075, 3.0, 3.0, "UFA", "UFA"],
+      "Zach Werenski": [7.25, 7.25, "UFA", "UFA", "UFA"]
+    },
+    goalies: {
+      "Akira Schmid": [2.0, 2.0, "UFA", "UFA", "UFA"],
+      "Ilya Sorokin": [8.25, 8.25, 8.25, 8.25, 8.25]
+    },
+    rookies: ["Caleb Desnoyers", "Nikita Klepov", "Oliver Moore", "Ilya Nabokov", "Keaton Verhoeff", "Danila Yurov"],
+    draftPicks: {"2027": ["1er", "2e", "2e de Raphael", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e", "3e"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2 de P-O (utilisé)", "#3"], "2027": ["#1", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Doc": {
+    forwards: {
+      "Ivan Barbashev": [4.2, 4.2, "UFA", "UFA", "UFA"],
+      "Matt Boldy": [6.0, 5.96, 5.82, 5.82, "UFA"],
+      "Cole Caufield": [8.705, 6.215, 5.985, 5.985, 5.985],
+      "Joel Farabee": [6.0, 6.0, "UFA", "UFA", "UFA"],
+      "Arseny Gritsyuk": [2.25, 2.75, 4.75, "UFA", "UFA"],
+      "Jiri Kulich": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Jordan Kyrou": [8.25, 6.6, 6.6, 6.6, 6.55],
+      "Jack Quinn": [3.5, "RFA", "UFA", "UFA", "UFA"],
+      "Dylan Strome": [4.0, 4.0, "UFA", "UFA", "UFA"],
+      "Nick Suzuki": [6.25, 6.0, 6.0, 6.0, "UFA"],
+      "Tage Thompson": [7.142857, 7.142857, 7.142857, 7.142857, "UFA"],
+      "Brady Tkachuk": [8.5, 7.0, "UFA", "UFA", "UFA"]
+    },
+    defense: {
+      "Adam Fox": [7.5, 7.25, 7.25, "UFA", "UFA"],
+      "Roman Josi": [7.222, 7.0, "UFA", "UFA", "UFA"],
+      "Jackson LaCombe": [9.0, 9.0, 9.0, 9.0, 9.0],
+      "Artyom Levshunov": [0.975, "RFA", "RFA", "RFA", "RFA"],
+      "Josh Morrissey": [4.8, 4.8, "UFA", "UFA", "UFA"],
+      "Matthew Schaefer": [0.975, 0.9975, "RFA", "RFA", "RFA"]
+    },
+    goalies: {
+      "Joel Hofer": [3.4, "RFA", "UFA", "UFA", "UFA"],
+      "Stuart Skinner": [3.5, 4.0, "UFA", "UFA", "UFA"]
+    },
+    rookies: ["Alexander Command", "Tij Iginla", "Kevin Korchinski", "Michael Misa"],
+    draftPicks: {"2027": ["1er", "2e", "3e", "3e d'Allaire", "4e", "4e de Dufour", "6e", "7e", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "1er de Jeff", "1er de Tomy"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2", "#2 de Bureau", "#2 de JS", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Dufour": {
+    forwards: {
+      "Jackson Blake": [7.5, 7.5, 6.9, 5.1, 4.5],
+      "Jesper Bratt": [8.0, 7.2, 7.2, 6.6, 6.0],
+      "Nikolaj Ehlers": [10.0, 8.5, 7.75, 7.5, 7.25],
+      "Mikael Granlund": [7.0, 7.0, "UFA", "UFA", "UFA"],
+      "Jack Hughes": [8.0, 7.5, 7.0, 7.0, "UFA"],
+      "Nazem Kadri": [5.6, 5.6, 5.6, "UFA", "UFA"],
+      "Jonathan Lekkerimäki": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Matvei Michkov": [0.95, "RFA", "RFA", "RFA", "RFA"],
+      "David Pastrnak": [11.25, 11.25, 10.5, 9.5, 9.0],
+      "Vasily Podkolzin": [2.95, 2.95, 2.95, "UFA", "UFA"],
+      "Steven Stamkos": [7.0, 6.75, "UFA", "UFA", "UFA"],
+      "Mats Zuccarello": [1.0, "UFA", "UFA", "UFA", "UFA"]
+    },
+    defense: {
+      "Brandt Clarke": [7.4, 7.4, 7.4, 7.4, 7.4],
+      "Charle-Edouard D'Astous": [0.875, "UFA", "UFA", "UFA", "UFA"],
+      "Vince Dunn": [5.4, "UFA", "UFA", "UFA", "UFA"],
+      "Cale Makar": [6.7, 20.8, 20.8, 20.8, 20.8],
+      "Denton Mateychuk": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Jayden Struble": [1.225, "RFA", "RFA", "UFA", "UFA"]
+    },
+    goalies: {
+      "Brandon Bussi": [1.0, 1.85, 2.85, "UFA", "UFA"],
+      "Andrei Vasilevskiy": [8.0, 6.0, "UFA", "UFA", "UFA"]
+    },
+    rookies: ["Carter Bear", "Harrison Brunicke", "Dmitri Buchelnikov", "Jaxon Cover", "Ryker Lee", "Felix Unger Sorum", "Semyon Vyazovoy"],
+    draftPicks: {"2027": ["3e", "6e", "6e de Thomas", "7e", "7e d'Allaire", "7e de Ludo", "8e de Bernard", "8e de Doc", "9e", "10e"], "2028": ["1er", "4e de Bernard", "6e de Bernard", "7e", "8e", "8e de Bernard", "8e de Tomy", "9e", "10e", "10e de Tomy"]},
+    rookiePicks: {"2027": ["1er"], "2028": ["1er", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Thomas": {
+    forwards: {
+      "Zachary Bolduc": [4.2, 4.2, 4.2, 4.2, "UFA"],
+      "Daniil But": [0.95, 0.995, "RFA", "RFA", "RFA"],
+      "Morgan Geekie": [6.5, 6.5, 6.5, 5.0, 4.25],
+      "Konsta Helenius": [0.975, 0.9, "RFA", "RFA", "RFA"],
+      "Brett Howden": [2.5, 2.5, 2.5, 2.0, "UFA"],
+      "Adrian Kempe": [12.0, 12.0, 12.0, 12.0, 9.75],
+      "Nikita Kucherov": [7.0, "UFA", "UFA", "UFA", "UFA"],
+      "Ryan Leonard": [0.95, 15.7, 11.775, 9.425, 9.42],
+      "Auston Matthews": [11.08, 10.02, "UFA", "UFA", "UFA"],
+      "Noah Ostlund": [0.855, 8.1, 7.6, 6.6, 6.4],
+      "Lucas Raymond": [8.075, 8.075, 8.075, 8.075, 8.075],
+      "Owen Tippett": [4.5, 6.5, 8.0, 7.5, 5.1]
+    },
+    defense: {
+      "Bowen Byram": [6.25, 17.0, 14.8, 10.8, 10.8],
+      "Jamie Drysdale": [8.0, 7.0, 6.0, 5.0, "UFA"],
+      "Luke Hughes": [9.0, 9.0, 9.0, 9.0, 9.0],
+      "Andrew Peeke": [1.0, "UFA", "UFA", "UFA", "UFA"],
+      "Jake Sanderson": [8.05, 8.05, 8.05, 8.05, 8.05],
+      "Tom Willander": [0.95, 0.995, "RFA", "RFA", "RFA"]
+    },
+    goalies: {
+      "Carter Hart": [1.775, "UFA", "UFA", "UFA", "UFA"],
+      "Linus Ullmark": [8.0, 9.0, 9.0, "UFA", "UFA"]
+    },
+    rookies: ["Pyotr Andreyanov", "Wyatt Cullen", "Cole Eiserman", "Jett Luchanko", "Ivan Miroshnichenko", "Adam Novotny", "Cole Reschny", "Markus Ruck", "Bill Zonnon"],
+    draftPicks: {"2027": ["1er", "2e", "3e", "4e", "4e de Bureau", "5e", "7e", "8e", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "4e de Tomy", "5e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e", "3e", "3e de Doc", "3e de Dufour"], "2028": ["1er", "2e", "2e de Dufour", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Ludo": {
+    forwards: {
+      "Leo Carlsson": [20.8, 19.0, 18.0, 16.2, 16.0],
+      "Cutter Gauthier": [19.501405, 14.655214, 11.710846, 11.710846, 11.710843],
+      "Jake Guentzel": [7.957895, 7.957895, 7.957895, 7.957895, 7.957895],
+      "Justin Hryckowian": [0.95, 0.95, "UFA", "UFA", "UFA"],
+      "Roman Kantserov": [1.025, 1.075, 1.125, "RFA", "RFA"],
+      "Travis Konecny": [8.25, 11.0, 10.6, 9.35, 6.6],
+      "Chris Kreider": [2.15, "UFA", "UFA", "UFA", "UFA"],
+      "Alex Laferriere": [4.4, 4.4, "RFA", "UFA", "UFA"],
+      "Artturi Lehkonen": [4.0, "UFA", "UFA", "UFA", "UFA"],
+      "Porter Martone": [0.975, 0.9975, "RFA", "RFA", "RFA"],
+      "Jared McCann": [4.25, "UFA", "UFA", "UFA", "UFA"],
+      "John Tavares": [5.0, 3.7, 3.8, "UFA", "UFA"]
+    },
+    defense: {
+      "Zeev Buium": [0.975, 12.0, 11.0, 10.04, 8.4],
+      "Louis Crevier": [0.95, "RFA", "UFA", "UFA", "UFA"],
+      "Ryker Evans": [2.0, "RFA", "UFA", "UFA", "UFA"],
+      "Tyler Kleven": [1.7, "RFA", "UFA", "UFA", "UFA"],
+      "Kris Letang": [4.8, 4.8, "UFA", "UFA", "UFA"],
+      "Adam Wilsby": [0.85, "RFA", "UFA", "UFA", "UFA"]
+    },
+    goalies: {
+      "Mackenzie Blackwood": [5.25, 5.25, 5.25, 5.25, "UFA"],
+      "Connor Hellebuyck": [7.5, 10.0, 9.0, 7.0, 6.0]
+    },
+    rookies: ["Nikita Artamonov", "Carson Carels", "Sebastian Cossa", "Liam Greentree", "JP Hurlbert", "Fabian Lysell", "Ilia Morozov", "Jani Nyman", "David Reinbacher"],
+    draftPicks: {"2027": ["1er", "2e", "2e de Dufour", "3e", "5e", "6e", "6e de Tomy", "8e", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e", "3e", "3e de Tomy"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "P-O": {
+    forwards: {
+      "Mavrik Bourque": [4.5, 4.5, 5.5, 6.0, 6.0],
+      "Matt Duchene": [4.8, 3.6, 3.6, "UFA", "UFA"],
+      "William Eklund": [5.4, 5.6, 5.8, "RFA", "UFA"],
+      "Emil Heineman": [1.1, "RFA", "UFA", "UFA", "UFA"],
+      "Ville Koivunen": [2.85, 2.9, 4.25, 4.35, 4.4],
+      "Gabriel Landeskog": [6.0, 5.5, 5.5, "UFA", "UFA"],
+      "Nathan MacKinnon": [12.15, 9.9, 9.9, 9.91, 9.91],
+      "Fraser Minten": [0.85, 7.4, 8.185, 8.815, 7.0],
+      "Nick Robertson": [3.25, 3.25, "RFA", "UFA", "UFA"],
+      "Vincent Trocheck": [6.0, 4.5, 4.0, 4.0, "UFA"],
+      "Gabriel Vilardi": [7.6, 7.6, 7.6, 7.6, 7.6],
+      "Kailer Yamamoto": [1.75, 1.75, "UFA", "UFA", "UFA"]
+    },
+    defense: {
+      "John Carlson": [8.5, 8.5, "UFA", "UFA", "UFA"],
+      "Matt Grzelcyk": [0.85, "UFA", "UFA", "UFA", "UFA"],
+      "Lane Hutson": [12.0, 12.0, 10.5, 7.5, 7.2],
+      "Alexander Nikishin": [3.0, "RFA", "RFA", "RFA", "RFA"],
+      "Tyler Tucker": [0.95, "UFA", "UFA", "UFA", "UFA"],
+      "Carter Yakemchuk": [0.975, 0.9, 0.95, "RFA", "RFA"]
+    },
+    goalies: {
+      "Lukas Dostal": [6.5, 6.5, 6.5, 6.5, "UFA"],
+      "Spencer Knight": [7.25, 5.75, 4.5, "UFA", "UFA"]
+    },
+    rookies: ["Tommy Bleyl", "Sascha Boumedienne", "Justin Carbonneau", "Collin Graf", "Kasper Halttunen", "Joakim Kemell", "LJ Mooney", "Jake O'Brien", "Benjamin Rautiainen", "Teddy Stiga"],
+    draftPicks: {"2027": ["1er", "3e", "4e", "5e", "6e", "7e", "8e", "8e d'Allaire", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e", "2e de Desbiens", "2e de Rudy", "3e", "3e d'Allaire"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Jeff": {
+    forwards: {
+      "Joel Eriksson Ek": [6.0, 4.5, 3.0, "UFA", "UFA"],
+      "Claude Giroux": [2.0, "UFA", "UFA", "UFA", "UFA"],
+      "James Hagens": [0.975, 0.9975, "RFA", "RFA", "RFA"],
+      "Simon Holmstrom": [3.75, "RFA", "UFA", "UFA", "UFA"],
+      "J.T. Miller": [7.0, 7.5, 7.0, 7.0, "UFA"],
+      "Alex Newhook": [2.1, 7.25, 6.2, 4.4, 4.35],
+      "Ryan O'Reilly": [4.0, "UFA", "UFA", "UFA", "UFA"],
+      "Artemi Panarin": [12.0, 10.0, "UFA", "UFA", "UFA"],
+      "JJ Peterka": [7.7, 7.7, 7.7, 7.4, "UFA"],
+      "Sam Reinhart": [9.5, 9.35, 9.35, 6.6, 6.6],
+      "Jason Robertson": [12.0, "UFA", "UFA", "UFA", "UFA"],
+      "Jack Roslovic": [4.0, 4.0, "UFA", "UFA", "UFA"]
+    },
+    defense: {
+      "Justin Barron": [1.575, "RFA", "UFA", "UFA", "UFA"],
+      "Justin Faulk": [4.5, "UFA", "UFA", "UFA", "UFA"],
+      "Shayne Gostisbehere": [2.4, "UFA", "UFA", "UFA", "UFA"],
+      "Filip Hronek": [6.75, 8.4, 6.7, 6.25, 5.8],
+      "Wyatt Kaiser": [1.7, "RFA", "RFA", "UFA", "UFA"],
+      "Mason Lohrei": [3.2, "RFA", "UFA", "UFA", "UFA"]
+    },
+    goalies: {
+      "Pyotr Kochetkov": [2.5, "UFA", "UFA", "UFA", "UFA"],
+      "Logan Thompson": [6.85, 6.5, 5.5, 5.0, 4.25]
+    },
+    rookies: ["Thomas Bordeleau", "Lukas Cormier", "Quentin Musty", "Bradly Nadeau", "Juho Piiparinen", "Joshua Ravensbergen", "Carson Rehkopf", "Alex Turcotte", "Mikhail Yegorov"],
+    draftPicks: {"2027": ["2e", "3e", "4e", "5e", "6e de Bernard", "7e", "8e", "8e de Rudy", "9e", "10e"], "2028": ["1er", "2e", "4e", "5e", "6e", "7e", "7e de Bernard", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["2e", "3e"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2", "#3"], "2027": ["#1", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Desbiens": {
+    forwards: {
+      "Quinton Byfield": [5.5, 6.25, 6.225, "UFA", "UFA"],
+      "Dylan Guenther": [6.75, 9.0, 9.0, 6.75, 5.7],
+      "Zach Hyman": [5.175, 3.9, "UFA", "UFA", "UFA"],
+      "Oliver Kapanen": [0.9425, "RFA", "RFA", "RFA", "RFA"],
+      "Marco Kasper": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Mitch Marner": [14.0, 13.75, 11.25, 11.0, 11.0],
+      "Frank Nazar": [9.1, 8.659937, 6.599999, 5.460001, 5.46],
+      "Mikko Rantanen": [11.25, 13.75, 14.0, 11.0, 11.0],
+      "Andrei Svechnikov": [7.0, 6.0, 8.0, "UFA", "UFA"],
+      "Robert Thomas": [8.25, 6.6, 6.6, 6.6, 6.55],
+      "Dmitri Voronkov": [4.35, "RFA", "UFA", "UFA", "UFA"],
+      "Shane Wright": [0.855, "RFA", "RFA", "RFA", "RFA"]
+    },
+    defense: {
+      "Alexandre Carrier": [2.8, "UFA", "UFA", "UFA", "UFA"],
+      "Charlie McAvoy": [10.0, 7.75, 7.5, 7.5, "UFA"],
+      "Mattias Samuelsson": [4.285714, 4.285714, 4.285714, 4.285714, "UFA"],
+      "Stian Solberg": [0.975, 0.9, 0.95, "RFA", "RFA"],
+      "Ryan Ufko": [0.9425, "RFA", "UFA", "UFA", "UFA"],
+      "Parker Wotherspoon": [0.5, "UFA", "UFA", "UFA", "UFA"]
+    },
+    goalies: {
+      "Sergei Murashov": [0.93611, "RFA", "RFA", "RFA", "RFA"],
+      "Jeremy Swayman": [7.5, 8.0, 8.0, 8.0, 7.5]
+    },
+    rookies: ["Braeden Cootes", "Easton Cowan", "Nate Danielson", "Conor Geekie", "Scott Morrow", "Michael Brandsegg-Nygard", "Charlie Stramel"],
+    draftPicks: {"2027": ["1er", "2e", "4e", "5e de Bernard", "6e", "7e", "8e", "8e de Tomy", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e d'Allaire", "2e de Dufour"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2 de Rudy (utilisé)", "#3"], "2027": ["#1", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Bureau": {
+    forwards: {
+      "Sebastian Aho": [9.0, 12.0, 10.0, 8.6, 7.2],
+      "Alex Bump": [0.95, 0.995, "RFA", "RFA", "RFA"],
+      "Matt Coronato": [6.5, 6.5, 6.5, 6.5, 6.5],
+      "Adam Fantilli": [16.0, 15.0, 14.0, 13.0, 12.5],
+      "Matvei Gridin": [0.975, 0.9, "RFA", "RFA", "RFA"],
+      "Kent Johnson": [2.0, "RFA", "UFA", "UFA", "UFA"],
+      "Wyatt Johnston": [8.4, 8.4, 8.4, 8.4, "UFA"],
+      "Noah Laba": [0.945, "RFA", "RFA", "RFA", "RFA"],
+      "Hendrix Lapierre": [1.475, 1.125, "RFA", "UFA", "UFA"],
+      "Martin Necas": [14.0, 14.0, 14.0, 13.9, 10.4],
+      "Matthew Poitras": [0.85, "RFA", "RFA", "RFA", "RFA"],
+      "Tim Stützle": [9.0, 10.0, 10.0, 9.9, 7.4]
+    },
+    defense: {
+      "Kyle Capobianco": [0.85, 0.9, "UFA", "UFA", "UFA"],
+      "Jack St. Ivany": [0.85, "UFA", "UFA", "UFA", "UFA"],
+      "Seth Jones": [5.894737, 5.526316, 5.526316, 5.526316, "UFA"],
+      "Zayne Parekh": [0.975, 0.9, "RFA", "RFA", "RFA"],
+      "Elias Salomonsson": [0.85, "RFA", "RFA", "RFA", "RFA"],
+      "Mikhail Sergachev": [8.3, 6.6375, 6.6375, 6.6375, 6.6375]
+    },
+    goalies: {
+      "Justus Annunen": [1.25, 1.25, "UFA", "UFA", "UFA"],
+      "Karel Vejmelka": [5.75, 5.1, 3.7, 3.45, "UFA"]
+    },
+    rookies: ["Tyler Brennan", "Maddox Dagenais", "Tomas Galvas", "Jet Greaves", "Will Horcoff", "Adam Jiricek", "Brady Martin", "Casey Mutryn", "Éduard Sale"],
+    draftPicks: {"2027": ["1er", "1er de Dufour", "2e", "3e", "6e", "7e", "8e", "8e de Dufour", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1", "#2 de Dufour (utilisé)", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Tomy": {
+    forwards: {
+      "Drake Batherson": [6.55, 12.0, 12.0, 11.0, 11.0],
+      "Jamie Benn": [0.85, "UFA", "UFA", "UFA", "UFA"],
+      "Macklin Celebrini": [0.975, 20.8, 20.8, 20.8, 17.1],
+      "Sidney Crosby": [7.62, "UFA", "UFA", "UFA", "UFA"],
+      "Leon Draisaitl": [16.5, 16.5, 14.0, 12.5, 12.0],
+      "Brandon Hagel": [6.75, 5.45, 5.45, 5.45, 5.45],
+      "Pontus Holmberg": [1.55, "UFA", "UFA", "UFA", "UFA"],
+      "Clayton Keller": [8.5, 8.7, "UFA", "UFA", "UFA"],
+      "Evgeni Malkin": [5.5, "UFA", "UFA", "UFA", "UFA"],
+      "Connor McDavid": [14.25, 10.75, "UFA", "UFA", "UFA"],
+      "Tommy Novak": [3.5, 4.65, 4.65, 4.65, "UFA"],
+      "Nick Schmaltz": [10.0, 10.0, 10.0, 8.0, 8.0]
+    },
+    defense: {
+      "Erik Gustafsson": [1.0, "UFA", "UFA", "UFA", "UFA"],
+      "Tristan Luneau": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Ian Moore": [1.15, 1.15, "RFA", "UFA", "UFA"],
+      "Moritz Seider": [8.55, 8.55, 8.55, 8.55, 8.55],
+      "Dmitri Simashev": [0.95, 0.995, "RFA", "RFA", "RFA"],
+      "Devon Toews": [6.25, 7.75, 7.75, 7.5, 6.0]
+    },
+    goalies: {
+      "Jacob Fowler": [0.95, 0.995, "RFA", "RFA", "RFA"],
+      "Dylan Garand": [0.85, 0.9, "RFA", "UFA", "UFA"]
+    },
+    rookies: ["Oscar Hemming", "Brad Lambert", "Brennan Othmann", "Liam Ruck", "Egor Shilov"],
+    draftPicks: {"2027": ["3e", "4e de Ludo", "5e", "5e de Desbiens", "5e de Raphael", "6e d'Allaire", "6e de Raphael", "7e", "9e", "10e"], "2028": ["2e", "3e", "3e d'Allaire", "5e", "5e de Dufour", "6e", "6e de Dufour", "6e de Thomas", "7e", "9e"]},
+    rookiePicks: {"2027": ["2e de Doc"], "2028": ["1er"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2 de Desbiens (utilisé)", "#2 de Raphael (utilisé)", "#2 de Thomas (utilisé)", "#3"], "2027": ["#1", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Das": {
+    forwards: {
+      "Denver Barkey": [0.945, 0.9, "RFA", "RFA", "RFA"],
+      "Alex DeBrincat": [6.75, "UFA", "UFA", "UFA", "UFA"],
+      "Emmitt Finnie": [0.92, 0.9, "RFA", "RFA", "RFA"],
+      "Taylor Hall": [3.425, 2.575, "UFA", "UFA", "UFA"],
+      "Kirill Kaprizov": [19.1, 19.1, 19.1, 19.1, 17.0],
+      "Marat Khusnutdinov": [0.95, "RFA", "RFA", "UFA", "UFA"],
+      "Alexis Lafrenière": [7.5, 9.5, 7.15, 6.0, 6.0],
+      "Aliaksei Protas": [3.5, 3.125, 2.5, "UFA", "UFA"],
+      "Bryan Rust": [3.66, 3.66, "UFA", "UFA", "UFA"],
+      "Mark Scheifele": [7.5, 10.0, 9.0, 7.0, 6.0],
+      "Beckett Sennecke": [0.975, 0.9, "RFA", "RFA", "RFA"],
+      "Mark Stone": [6.0, 9.0, 9.0, "UFA", "UFA"]
+    },
+    defense: {
+      "Tony DeAngelo": [4.5, 4.5, "UFA", "UFA", "UFA"],
+      "Quinn Hughes": [8.25, "UFA", "UFA", "UFA", "UFA"],
+      "David Jiricek": [1.3, 1.7, "RFA", "RFA", "RFA"],
+      "Erik Karlsson": [6.521739, "UFA", "UFA", "UFA", "UFA"],
+      "Simon Nemec": [7.75, 7.25, 7.25, 7.25, 6.75],
+      "Shea Theodore": [9.5, 8.6, 7.275, 5.7, 5.7]
+    },
+    goalies: {
+      "Jakub Dobes": [0.9, 6.8, 5.192725, 4.08, "UFA"],
+      "Arturs Silovs": [2.8, "RFA", "UFA", "UFA", "UFA"]
+    },
+    rookies: ["Owen Beck", "Ethan Belchetz", "Trevor Connelly", "Caleb Malhotra", "Rutger McGroarty", "Leevi Merilainen", "Terik Parascak", "Daxon Rudolph"],
+    draftPicks: {"2027": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"], "2028": ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e", "3e", "3e de Desbiens"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1", "#2", "#3"], "2027": ["#1", "#2", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  },
+  "Bernard": {
+    forwards: {
+      "Aleksander Barkov": [10.0, 8.0, 7.2, 7.2, "UFA"],
+      "Gavin Brindley": [0.85, 0.9, "RFA", "RFA", "RFA"],
+      "Josh Doan": [6.95, 6.95, 6.95, 6.95, 6.95],
+      "Jack Eichel": [17.7, 17.7, 17.2, 12.8, 10.65],
+      "Nico Hischier": [8.5, 14.5, 14.5, 12.1, 8.7],
+      "Ryan Nugent-Hopkins": [4.75, 3.75, 3.75, "UFA", "UFA"],
+      "Ben Kindel": [0.975, 0.9975, "RFA", "RFA", "RFA"],
+      "Peyton Krebs": [5.0, 5.0, 4.0, 4.0, "UFA"],
+      "Dawson Mercer": [4.25, "RFA", "UFA", "UFA", "UFA"],
+      "Valeri Nichushkin": [5.8, 4.8, 4.8, 4.8, "UFA"],
+      "Liam Ohgren": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Juraj Slafkovský": [10.0, 9.0, 7.8, 6.0, 6.0]
+    },
+    defense: {
+      "Lian Bichsel": [0.855, "RFA", "RFA", "RFA", "RFA"],
+      "Jakob Chychrun": [8.25, 11.0, 11.0, 9.5, 7.5],
+      "Sam Dickinson": [0.975, 0.9, "RFA", "RFA", "RFA"],
+      "Albert Johansson": [1.15, "RFA", "UFA", "UFA", "UFA"],
+      "Zach Metsa": [0.85, 0.9, "UFA", "UFA", "UFA"],
+      "Morgan Rielly": [6.0, 6.0, 6.0, 6.0, "UFA"]
+    },
+    goalies: {
+      "Joey Daccord": [5.0, 5.0, 5.0, 5.0, "UFA"],
+      "Scott Wedgewood": [2.5, "UFA", "UFA", "UFA", "UFA"]
+    },
+    rookies: ["Andrew Cristall", "Elton Hermansson", "Michael Hrabal", "Tynan Lawrence", "Devon Levi", "Radim Mrtka", "Cullen Potter", "Chase Reid", "Oliver Suvanto", "Alexander Zharovsky"],
+    draftPicks: {"2027": ["1er", "1er de Jeff", "2e", "3e", "3e de Desbiens", "4e", "5e de Bureau", "7e", "9e", "10e"], "2028": ["1er", "2e", "2e d'Allaire", "2e de Dufour", "3e", "3e de Dufour", "3e de Jeff", "4e de Dufour", "9e", "10e"]},
+    rookiePicks: {"2027": ["1er", "2e", "3e"], "2028": ["1er", "2e", "3e"], "2029": ["1er", "2e", "3e"], "2030": ["1er", "2e", "3e"]},
+    extrapoolers: {"2026": ["#1 (utilisé)", "#2", "#2 de Tomy", "#3"], "2027": ["#1", "#2", "#2 de Jeff", "#2 de Tomy", "#3"], "2028": ["#1", "#2", "#3"], "2029": ["#1", "#2", "#3"]}
+  }
+};
+
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const names=Object.keys(TEAMS), nav=document.getElementById('poolers'), seasons=document.getElementById('seasons'), team=document.getElementById('team');
+const money=n=>n.toFixed(2).replace('.',',');
+const cap=(t,y)=>{
+  const k=SEASONS.indexOf(y), all=[t.forwards,t.defense,t.goalies].flatMap(g=>Object.values(g)).map(s=>s[k]);
+  const sum=all.reduce((a,s)=>a+(typeof s==='number'?s:0),0), open=all.filter(s=>typeof s!=='number').length, max=CAPS[y], left=max-sum;
+  const signed=open?`${all.length-open} joueurs sur ${all.length} sous contrat`:'';
+  const room=!max?'':left<0?`Dépasse le plafond de ${money(-left)} M$`:`${money(left)} M$ disponibles`;
+  return `<div class="cap${left<0?' over':''}"><p><b>${money(sum)} M$</b><span>${max?`Plafond${y>SEASONS[0]?' prévu':''} : ${money(max)} M$`:'Plafond pas encore annoncé'}</span></p>${max?`<div class="bar"><div style="width:${Math.min(100,sum/max*100)}%"></div></div>`:''}<p><span>${[room,signed].filter(Boolean).join(', ')}</span></p></div>`;
+};
+const list=(title,cls,players,k)=>`<section class="${cls}"><h3>${title}</h3><ul>${(Array.isArray(players)?players.map(p=>[p]):Object.entries(players).map(([p,s])=>[p,s[k]]).sort((a,b)=>(+b[1]||0)-(+a[1]||0))).map(([p,s])=>`<li>${esc(p)}${s===undefined?'':typeof s==='string'?`<i class="tag">${s}</i>`:`<i>${s===null?'?':money(s)}</i>`}</li>`).join('')}</ul></section>`;
+const label=y=>`${y}-${String(y+1).slice(2)}`;
+const picks=(title,l,y)=>`<div><h3>${title}</h3>${y<=PICKS_USED?`<p class="none">Le repêchage ${y} est terminé. Choisissez une saison future pour voir les choix.</p>`:!l?'<p class="none">Pas encore dans la liste</p>':`<h4>Repêchage ${y}</h4><p>${l.length?l.map(p=>`<span${/ de | d'/.test(p)?' class="got"':''}>${esc(p)}</span>`).join(''):'Aucun'}</p>`}</div>`;
+const extras=(l,y)=>`<div><h3>Extrapoolers</h3>${!l?'<p class="none">Pas encore dans la liste</p>':`<h4>Saison ${label(y)}</h4><p>${l.map(p=>`<span${p.includes('utilisé')?' class="used"':/ de | d'/.test(p)?' class="got"':''}>${esc(p)}</span>`).join('')}</p>`}${y===SEASONS[0]?'<p class="note">Le #1 est valide jusqu’au 31 décembre, le #2 jusqu’à la date limite des échanges et le #3 du 1er janvier à la date limite.</p>':''}</div>`;
+// L'adresse retient le pooler et la saison, par exemple #dufour-2027
+const show=()=>{
+  const m=location.hash.slice(1).match(/^(.*?)(?:-(\d{4}))?$/), n=names.find(n=>slug(n)===m[1])||names[0], t=TEAMS[n];
+  const y=SEASONS.includes(+m[2])?+m[2]:SEASONS[0], k=SEASONS.indexOf(y);
+  nav.innerHTML=names.map(x=>`<a href="#${slug(x)}-${y}"${x===n?' aria-current="true"':''}>${esc(x)}</a>`).join('');
+  seasons.innerHTML=SEASONS.map(s=>`<a href="#${slug(n)}-${s}"${s===y?' aria-current="true"':''}>${label(s)}</a>`).join('');
+  team.innerHTML=`<h2>${esc(n)}</h2>${cap(t,y)}<div class="rink">${list('Attaquants','f',t.forwards,k)}${list('Défenseurs','d',t.defense,k)}${list('Gardiens','g',t.goalies,k)}</div>${list('Recrues','r',t.rookies)}<div class="picks">${picks('Choix au repêchage',t.draftPicks[y],y)}${picks('Choix de recrues',t.rookiePicks[y],y)}${extras(t.extrapoolers[y],y)}</div>`;
+};
+addEventListener('hashchange',show);
+show();
+}
+</script></body></html>
