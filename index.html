@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr-CA"><head><meta charset="utf-8">
 <title>Hockey Pool Dek</title>
-<meta name="claude:search" content="Formations d'un pool de hockey entre amis. On choisit un pooler et une saison pour voir ses attaquants, défenseurs, gardiens et recrues, les salaires, la masse salariale par rapport au plafond, les contrats qui se terminent, les choix au repêchage, les choix de recrues, les extrapoolers et l'historique des transactions. Page en français, sur fond de patinoire blanche avec lignes bleues et rouges. Hockey pool, fantasy hockey rosters.">
+<meta name="claude:search" content="Formations d'un pool de hockey entre amis. On choisit un pooler et une saison pour voir ses attaquants, défenseurs, gardiens et recrues, les salaires, la masse salariale par rapport au plafond, les contrats qui se terminent, les choix au repêchage, les choix de recrues, les extrapoolers et l'historique des transactions et le classement de la bourse 5 ans. Page en français, sur fond de patinoire blanche avec lignes bleues et rouges. Hockey pool, fantasy hockey rosters.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -31,7 +31,7 @@ nav a:hover{background:#ffffff38}
 nav a[aria-current]{background:#fff;color:#0b3d91}
 a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
-<header><h1>Hockey Pool Dek</h1><div><a id="lien-tx" href="#transactions">Transactions</a><a class="rouge" href="https://www.marqueur.com/hockey/mbr/tools/pool/index.php?nyx=175989" target="_blank" rel="noopener">Classement sur Marqueur</a></div></header>
+<header><h1>Hockey Pool Dek</h1><div><a id="lien-eq" href="#">Équipes</a><a id="lien-tx" href="#transactions">Transactions</a><a id="lien-bo" href="#bourse">Bourse 5 ans</a><a class="rouge" href="https://www.marqueur.com/hockey/mbr/tools/pool/index.php?nyx=175989" target="_blank" rel="noopener">Classement sur Marqueur</a></div></header>
 <div class="season" id="seasons" role="group" aria-label="Saison"></div>
 <nav id="poolers" aria-label="Poolers"></nav>
 <style>
@@ -91,6 +91,24 @@ footer{margin-top:18px;color:#d5e2fb;font-size:15px}
 @media(max-width:600px){#liste article{grid-template-columns:1fr}}
 </style>
 <main id="team" aria-live="polite"></main>
+<style>
+#bourse{margin-top:24px}
+#bourse>p{margin:0 0 18px;max-width:68ch}
+#bourse .scroll{overflow-x:auto}
+#bourse table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#bourse th,#bourse td{padding:10px 12px;border-top:1px solid var(--rule);text-align:right;white-space:nowrap}
+#bourse thead th{border:0;color:var(--soft);font-weight:600}
+#bourse th:nth-child(2),#bourse td:nth-child(2){text-align:left;font-weight:600}
+#bourse td:nth-child(3){font-weight:600;font-size:19px}
+#bourse td:nth-child(n+4){color:var(--soft)}
+#bourse tbody tr:first-child td{background:var(--blue);color:light-dark(#fff,#071a3d)}
+@media(max-width:600px){#bourse th,#bourse td{padding:10px 8px}}
+</style>
+<main id="bourse" hidden>
+<h2>Bourse 5 ans</h2>
+<p>500 $ au pooler qui cumule le plus de points de 2022-23 à 2026-27. <span id="bo-etat"></span></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Classement de la bourse 5 ans"><table id="bo-table"></table></div>
+</main>
 <main id="transactions" hidden>
 <h2>Transactions</h2>
 <div class="filtres"><label>Pooler<select id="tx-pooler"></select></label><label>Type<select id="tx-type"></select></label></div>
@@ -591,6 +609,25 @@ const TEAMS = {
   }
 };
 
+// BOURSE 5 ANS : points de chaque saison, de 2022-23 à 2026-27. null = saison en cours, à remplir avec les points du Marqueur.
+const BOURSE = {
+  "Dufour": [1131, 1050, 859, 1123, null],
+  "Desbiens": [1077, 1054, 793, 682, null],
+  "P-O": [1202, 920, 1079, 1118, null],
+  "JS": [1101, 993, 901, 928, null],
+  "Thomas": [1050, 1008, 932, 905, null],
+  "Jeff": [1106, 943, 1039, 1032, null],
+  "Allaire": [921, 1040, 915, 862, null],
+  "Rudy": [1000, 907, 834, 721, null],
+  "Bureau": [1135, 739, 946, 847, null],
+  "Bernard": [841, 945, 944, 705, null],
+  "Ludo": [927, 841, 788, 843, null],
+  "Raphael": [825, 843, 876, 796, null],
+  "Das": [703, 792, 810, 906, null],
+  "Doc": [739, 733, 735, 861, null],
+  "Tomy": [664, 717, 1074, 1170, null]
+};
+
 // TRANSACTIONS : la plus récente en premier. d = date, w = date en mots si elle est approximative, t = type, n = précision,
 // p = pooler, q = autre pooler (échange), "in" = ce que p ajoute ou reçoit, "out" = ce que p libère ou donne.
 const TRANSACTIONS = [
@@ -785,15 +822,23 @@ const showTx=()=>{
 };
 selP.onchange=()=>{location.hash='transactions'+(selP.value?'-'+selP.value:'');};
 selT.onchange=showTx;
+const vueBo=document.getElementById('bourse'), pts=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+const showBo=()=>{
+  const an=[2022,2023,2024,2025,2026].map(label), l=Object.entries(BOURSE).map(([n,p])=>({n,p,t:p.reduce((a,x)=>a+(x||0),0)})).sort((a,b)=>b.t-a.t), max=l[0].t;
+  document.getElementById('bo-etat').textContent=l.every(x=>x.p[4]===null)?'Classement après 4 saisons sur 5 : les points de 2026-27 ne sont pas encore comptés.':'Les points de 2026-27 sont comptés.';
+  document.getElementById('bo-table').innerHTML=`<thead><tr><th scope="col">Rang</th><th scope="col">Pooler</th><th scope="col">Total</th><th scope="col">Écart</th>${an.map(a=>`<th scope="col">${a}</th>`).join('')}</tr></thead><tbody>${l.map(x=>`<tr><td>${l.findIndex(y=>y.t===x.t)+1}</td><td>${esc(x.n)}</td><td>${pts(x.t)}</td><td>${x.t===max?'–':'−'+pts(max-x.t)}</td>${x.p.map(v=>`<td>${v===null?'–':pts(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+};
+let equipe='';
 const show=()=>{
-  const tx=location.hash.match(/^#transactions(?:-(.+))?$/);
-  vueTx.hidden=!tx; team.hidden=seasons.hidden=nav.hidden=note.hidden=!!tx;
-  const lien=document.getElementById('lien-tx');
-  lien.textContent=tx?'Retour aux équipes':'Transactions';
-  if(tx){lien.href='#'+(tx[1]||slug(names[0]));selP.value=tx[1]&&names.some(n=>slug(n)===tx[1])?tx[1]:'';showTx();return;}
-  lien.href='#transactions';
+  const tx=location.hash.match(/^#transactions(?:-(.+))?$/), bo=location.hash==='#bourse', lien=id=>document.getElementById(id);
+  vueTx.hidden=!tx; vueBo.hidden=!bo; team.hidden=seasons.hidden=nav.hidden=note.hidden=!!tx||bo;
+  [['lien-eq',!tx&&!bo],['lien-tx',!!tx],['lien-bo',bo]].forEach(([id,on])=>on?lien(id).setAttribute('aria-current','page'):lien(id).removeAttribute('aria-current'));
+  if(tx){selP.value=tx[1]&&names.some(n=>slug(n)===tx[1])?tx[1]:'';showTx();}
+  if(bo)showBo();
+  if(tx||bo){lien('lien-eq').href='#'+(equipe||slug(names[0]));return;}
   const m=location.hash.slice(1).match(/^(.*?)(?:-(\d{4}))?$/), n=names.find(n=>slug(n)===m[1])||names[0], t=TEAMS[n];
   const y=SEASONS.includes(+m[2])?+m[2]:SEASONS[0], k=SEASONS.indexOf(y);
+  equipe=`${slug(n)}-${y}`; document.getElementById('lien-eq').href='#'+equipe;
   nav.innerHTML=names.map(x=>`<a href="#${slug(x)}-${y}"${x===n?' aria-current="true"':''}>${esc(x)}</a>`).join('');
   seasons.innerHTML=SEASONS.map(s=>`<a href="#${slug(n)}-${s}"${s===y?' aria-current="true"':''}>${label(s)}</a>`).join('');
   team.innerHTML=`<h2>${esc(n)}</h2>${cap(t,y)}<div class="rink">${list('Attaquants','f',t.forwards,k)}${list('Défenseurs','d',t.defense,k)}${list('Gardiens','g',t.goalies,k)}</div>${list('Recrues','r',t.rookies)}<div class="picks">${picks('Choix au repêchage',t.draftPicks[y],y)}${picks('Choix de recrues',t.rookiePicks[y],y)}${extras(t.extrapoolers[y],y)}</div><p class="tous"><a href="#transactions-${slug(n)}">Voir les transactions de ${esc(n)}</a></p>`;

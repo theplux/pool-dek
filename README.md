@@ -17,6 +17,7 @@ Dans `index.html`, chercher `const TEAMS`. Chaque pooler a ses listes :
 - **Extrapoolers** : ajouter ` (utilisé)` après le numéro, par exemple `"#1 (utilisé)"`.
 
 - **Transactions** : ajouter une ligne en haut de `const TRANSACTIONS` pour qu'elle paraisse dans l'historique.
+- **Bourse 5 ans** : dans `const BOURSE`, remplacer le dernier `null` de chaque pooler par ses points de 2026-27.
 
 Changer aussi la date au bas de la page.
 
